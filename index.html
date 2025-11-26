@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="bg-slate-800">
+    <header class="max-w-md min-h-screen mx-auto py-6 bg-gray-200">
+      <nav class="flex justify-center items-center mt-10">
+        <div
+          class="mt-10 flex justify-center items-center w-9/12 mx-auto mb-10"
+        >
+          <img class="w-48 absolute" src="./assets/bg.png" alt="" />
+          <img class="w-16" src="./assets/Group.png" alt="" />
+        </div>
+      </nav>
+      <section class="login">
+        <div class="hero">
+          <div
+            class="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl mt-10"
+          >
+            <form class="card-body">
+              <!-- value="01316432310" -->
+              <fieldset class="fieldset">
+                <label class="label text-3xl">Account Number</label>
+                <input
+                  type="number"
+                  id="account-number"
+                  class="input outline-none"
+                  value="01316432310"
+                  placeholder="Your Account Number"
+                  required
+                />
+                <label class="label text-3xl">Pin</label>
+                <input
+                  type="text"
+                  id="pin-number"
+                  class="input outline-none"
+                  value="1234"
+                  placeholder="Your Pin Number"
+                  required
+                />
+                <button
+                  id="btn-login"
+                  class="btn btn-primary hover:bg-blue-600 border-none mt-4"
+                >
+                  Login
+                </button>
+              </fieldset>
+            </form>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <!-- js file -->
+    <script src="./js/index.js"></script>
+    <script src="./js/utilities.js"></script>
+  </body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Main</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body class="bg-slate-800">
+    <header class="max-w-md min-h-screen mx-auto py-6 bg-gray-200">
+      <nav class="flex justify-around items-center">
+        <a href="./index.html">
+          <img class="w-16" src="./assets/Group.png" alt="" />
+        </a>
+        <div>
+          <h1 class="text-3xl font-medium">
+            $ <span id="balance-amount">4500</span>
+          </h1>
+          <p class="border p-1 rounded-sm">Available Balance</p>
+        </div>
+        <button class="btn">Logout</button>
+      </nav>
+      <hr class="mt-5" />
+      <section class="mt-5 px-4">
+        <h2 class="text-2xl font-bold mb-2">Welcome to Payooo.!</h2>
+        <p>
+          Enjoy easy and convenient financial services with us. Cashout charge
+          is low and
+        </p>
+        <div class="cards mt-5 grid grid-cols-3 gap-2 cursor-pointer">
+          <div
+            id="add-money-toggle"
+            class="box border p-2 rounded-sm text-center"
+          >
+            <img class="w-10 mx-auto" src="./assets/wallet1.png" alt="" />
+            <h3 class="font-medium">Add Money</h3>
+          </div>
+          <div
+            id="cash-out-toggle"
+            class="box border p-2 rounded-sm text-center"
+          >
+            <img class="w-10 mx-auto" src="./assets/money1.png" alt="" />
+            <h3 class="font-medium">Cash Out</h3>
+          </div>
+          <div class="box border p-2 rounded-sm text-center">
+            <img class="w-10 mx-auto" src="./assets/send1.png" alt="" />
+            <h3 class="font-medium">Pay Bil</h3>
+          </div>
+          <div class="box border p-2 rounded-sm text-center">
+            <img class="w-10 mx-auto" src="./assets/purse1.png" alt="" />
+            <h3 class="font-medium">Transfer Money</h3>
+          </div>
+          <div class="box border p-2 rounded-sm text-center">
+            <img class="w-10 mx-auto" src="./assets/bonus1.png" alt="" />
+            <h3 class="font-medium">Get Bonus</h3>
+          </div>
+          <div
+            id="transaction-toggle"
+            class="box border p-2 rounded-sm text-center"
+          >
+            <img class="w-10 mx-auto" src="./assets/transaction1.png" alt="" />
+            <h3 class="font-medium">Transaction</h3>
+          </div>
+        </div>
+      </section>
+      <section id="add-money-section" class="mt-5 px-4">
+        <h2 class="text-2xl font-bold text-sky-800">Add Money</h2>
+        <div class="card mt-2 shadow-2xl">
+          <div class="card-body">
+            <legend class="font-semibold">Select bank</legend>
+            <select
+              id="select-value"
+              class="w-full select appearance-none outline-none"
+            >
+              <option disabled selected>Pick one option</option>
+              <option value="Bkash">Bkash</option>
+              <option value="Nagod">Nagod</option>
+              <option value="DBBL">DBBL</option>
+            </select>
+            <fieldset class="fieldset">
+              <label class="label">Account Number</label>
+              <input
+                type="number"
+                id="account-number"
+                class="w-full input outline-none"
+                value="01316432310"
+                placeholder="Your Account Number"
+                required
+              />
+              <label class="label">Amount Tk</label>
+              <input
+                type="text"
+                id="amount"
+                class="w-full input outline-none"
+                placeholder="Your Amount Tk"
+                required
+              />
+              <label class="label">Pin</label>
+              <input
+                type="text"
+                id="pin-number"
+                class="w-full input outline-none"
+                value="1234"
+                placeholder="Your Pin Number"
+                required
+              />
+              <div class="mt-4">
+                <button
+                  id="add-money"
+                  class="w-full btn btn-primary hover:bg-cyan-600 border-none text-white"
+                >
+                  Add Money
+                </button>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+      </section>
+      <section id="cash-out-section" class="mt-5 px-4 hidden">
+        <h2 class="text-2xl font-bold text-orange-600">Cash Out</h2>
+        <div class="card mt-2 shadow-2xl">
+          <div class="card-body">
+            <fieldset class="fieldset">
+              <label class="label">Account Number</label>
+              <input
+                type="number"
+                id="account-number"
+                class="w-full input outline-none"
+                value="01316432310"
+                placeholder="Your Account Number"
+                required
+              />
+              <label class="label">Amount Tk</label>
+              <input
+                type="text"
+                id="cash-out-amount"
+                class="w-full input outline-none"
+                placeholder="Your Amount Tk"
+                required
+              />
+              <label class="label">Pin</label>
+              <input
+                type="text"
+                id="cash-out-pin-number"
+                class="w-full input outline-none"
+                value="1234"
+                placeholder="Your Pin Number"
+                required
+              />
+              <div class="mt-4">
+                <button
+                  id="btn-cash-out"
+                  class="w-full btn btn-secondary hover:bg-pink-700 border-none"
+                >
+                  Cash out
+                </button>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+      </section>
+      <section id="transaction" class="mt-5 px-4 text-center hidden">
+        <h2 class="text-2xl text-red-600 font-medium">Transaction History</h2>
+        <div id="transaction-container" class="font-semibold"></div>
+      </section>
+    </header>
+
+    <!-- js file -->
+    <script src="./js/addMoney.js"></script>
+    <script src="./js/toggle.js"></script>
+    <script src="./js/cashOut.js"></script>
+    <script src="./js/transaction.js"></script>
+    <script src="./js/utilities.js"></script>
+  </body>
+</html>
